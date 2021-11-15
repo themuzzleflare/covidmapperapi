@@ -1,8 +1,8 @@
 // Copyright © 2021 Paul Tavitian
 
 const express = require('express');
-const axios = require('axios');
 const lgaDisplayName = require('../lgaDisplayName');
+const axios = require('axios');
 const router = express.Router();
 
 router.get('/', function(req, res) {
