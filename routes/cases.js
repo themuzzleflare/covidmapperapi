@@ -4,6 +4,7 @@ const express = require('express');
 const axios = require('axios');
 const router = express.Router();
 const lgaDisplayName = require('../lgaDisplayName');
+const getVaccinationsByRawLgaName = require('../getVaccinationsByRawLgaName');
 const dayjs = require('dayjs');
 dayjs.extend(require('dayjs/plugin/utc'));
 dayjs.extend(require('dayjs/plugin/timezone'));
@@ -48,14 +49,12 @@ async function fetchData() {
 
   const cases = datasetResponse.data.result['records'].filter(({ postcode }) => postcodeIsValid(postcode));
 
-  const vaccinationResponse = await axios.get('https://nswdac-covid-19-postcode-heatmap.azurewebsites.net/datafiles/lga_daily_vaccines.json');
+  const vaccinationResponse = getVaccinationsByRawLgaName();
 
   const groupedByLga = groupBy(cases, "lga_code19");
 
   Object.keys(groupedByLga).forEach(key => {
-    if (vaccinationResponse.data.data.hasOwnProperty(key)) {
-      const vaccinationDict = vaccinationResponse.data.data[key];
-      const latestDateKey = Object.keys(vaccinationDict)[0];
+    if (vaccinationResponse.hasOwnProperty(groupedByLga[key][0]['lga_name19'])) {
       const lgaName = groupedByLga[key][0]['lga_name19'];
       const lgaNameFormatted = lgaDisplayName(lgaName);
 
@@ -63,7 +62,7 @@ async function fetchData() {
         lgaName: lgaNameFormatted,
         lgaCode: key,
         weeklyCaseCount: groupedByLga[key].length,
-        percPopFullyVaccinated: vaccinationDict[latestDateKey]['percPopFullyVaccinated_commonwealth']
+        percPopFullyVaccinated: vaccinationResponse[groupedByLga[key][0]['lga_name19']]
       });
 
       groupedByLga[key] = JSON.parse(dict);
