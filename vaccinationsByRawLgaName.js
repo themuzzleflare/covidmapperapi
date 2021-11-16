@@ -12,6 +12,7 @@ module.exports = () => {
   })
   .forEach((row) => {
     const state = row["State of Residence"];
+
     if (state === "New South Wales") {
       const lgaName = row["LGA 2019 Name of Residence"];
       const secondDosePct = row["% Received dose 2"];

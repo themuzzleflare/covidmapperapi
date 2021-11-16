@@ -4,7 +4,7 @@ const express = require('express');
 const axios = require('axios');
 const router = express.Router();
 const lgaDisplayName = require('../lgaDisplayName');
-const getVaccinationsByRawLgaName = require('../getVaccinationsByRawLgaName');
+const vaccinationsByRawLgaName = require('../vaccinationsByRawLgaName');
 const dayjs = require('dayjs');
 dayjs.extend(require('dayjs/plugin/utc'));
 dayjs.extend(require('dayjs/plugin/timezone'));
@@ -49,29 +49,29 @@ async function fetchData() {
 
   const cases = datasetResponse.data.result['records'].filter(({ postcode }) => postcodeIsValid(postcode));
 
-  const vaccinationResponse = getVaccinationsByRawLgaName();
+  const vaccinationData = vaccinationsByRawLgaName();
 
-  const groupedByLga = groupBy(cases, "lga_code19");
+  const groupedByLgaCode = groupBy(cases, "lga_code19");
 
-  Object.keys(groupedByLga).forEach(key => {
-    if (vaccinationResponse.hasOwnProperty(groupedByLga[key][0]['lga_name19'])) {
-      const lgaName = groupedByLga[key][0]['lga_name19'];
+  Object.keys(groupedByLgaCode).forEach(key => {
+    const has = Object.prototype.hasOwnProperty;
+
+    if (has.call(vaccinationData, groupedByLgaCode[key][0]['lga_name19'])) {
+      const lgaName = groupedByLgaCode[key][0]['lga_name19'];
       const lgaNameFormatted = lgaDisplayName(lgaName);
 
-      const dict = JSON.stringify({
+      groupedByLgaCode[key] = {
         lgaName: lgaNameFormatted,
         lgaCode: key,
-        weeklyCaseCount: groupedByLga[key].length,
-        percPopFullyVaccinated: vaccinationResponse[groupedByLga[key][0]['lga_name19']]
-      });
-
-      groupedByLga[key] = JSON.parse(dict);
+        weeklyCaseCount: groupedByLgaCode[key].length,
+        percPopFullyVaccinated: vaccinationData[groupedByLgaCode[key][0]['lga_name19']]
+      };
     } else {
-      delete groupedByLga[key];
+      delete groupedByLgaCode[key];
     }
   })
 
-  return groupedByLga;
+  return groupedByLgaCode;
 }
 
 function postcodeIsValid(postcode) {
