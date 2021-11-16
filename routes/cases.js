@@ -5,6 +5,8 @@ const axios = require('axios');
 const router = express.Router();
 const lgaDisplayName = require('../lgaDisplayName');
 const vaccinationsByRawLgaName = require('../vaccinationsByRawLgaName');
+const postcodeIsValid = require('../postcodeIsValid');
+const groupBy = require('../groupBy');
 const dayjs = require('dayjs');
 dayjs.extend(require('dayjs/plugin/utc'));
 dayjs.extend(require('dayjs/plugin/timezone'));
@@ -73,21 +75,6 @@ async function fetchData() {
   })
 
   return groupedByLgaCode;
-}
-
-function postcodeIsValid(postcode) {
-  return (
-      (postcode >= 2000 && postcode <= 2599) ||
-      (postcode >= 2619 && postcode <= 2899) ||
-      (postcode >= 2921 && postcode <= 2999)
-  );
-}
-
-function groupBy(xs, key) {
-  return xs.reduce(function(rv, x) {
-    (rv[x[key]] = rv[x[key]] || []).push(x);
-    return rv;
-  }, {});
 }
 
 module.exports = router;
