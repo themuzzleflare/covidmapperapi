@@ -59,12 +59,13 @@ async function fetchData() {
     if (has.call(vaccinationData, groupedByLgaCode[key][0]['lga_name19'])) {
       const lgaName = groupedByLgaCode[key][0]['lga_name19'];
       const lgaNameFormatted = lgaDisplayName(lgaName);
+      const vaccinationPerc = vaccinationData[groupedByLgaCode[key][0]['lga_name19']]
 
       groupedByLgaCode[key] = {
         lgaName: lgaNameFormatted,
         lgaCode: key,
         weeklyCaseCount: groupedByLgaCode[key].length,
-        percPopFullyVaccinated: vaccinationData[groupedByLgaCode[key][0]['lga_name19']]
+        percPopFullyVaccinated: vaccinationPerc
       };
     } else {
       delete groupedByLgaCode[key];
