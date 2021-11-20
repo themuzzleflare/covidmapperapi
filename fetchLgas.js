@@ -10,7 +10,7 @@ module.exports = async () => {
   const cases = await fetchCases();
   const has = Object.prototype.hasOwnProperty;
 
-  geoJson.data.features = geoJson.data.features.filter(feature => feature['geometry'] !== null);
+  geoJson.data.features = geoJson.data.features.filter(feature => feature['geometry']);
   geoJson.data.features.forEach(feature => {
     const lgaCode = feature.properties['LGA_CODE19'];
     const lgaName = feature.properties['LGA_NAME19'];
