@@ -1,7 +1,7 @@
 // Copyright © 2021 Paul Tavitian
 
 module.exports = (xs, key) => {
-  return xs.reduce(function(rv, x) {
+  return xs.reduce((rv, x) => {
     (rv[x[key]] = rv[x[key]] || []).push(x);
     return rv;
   }, {});
