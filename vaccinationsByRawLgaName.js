@@ -15,10 +15,7 @@ module.exports = () => {
 
     if (state === "New South Wales") {
       const lgaName = row["LGA 2019 Name of Residence"];
-      const secondDosePct = row["% Received dose 2"];
-
-      if (secondDosePct !== "N/A")
-        vaccinationsByRawLgaName[lgaName] = secondDosePct;
+      vaccinationsByRawLgaName[lgaName] = row["% Received dose 2"];
     }
   });
 

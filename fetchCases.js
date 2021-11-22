@@ -4,6 +4,8 @@ module.exports = async () => {
   const postcodeIsValid = require('./postcodeIsValid');
   const groupBy = require('./groupBy');
   const lgaDisplayName = require('./lgaDisplayName');
+  const vaccinationsByRawLgaName = require('./vaccinationsByRawLgaName');
+  const spreadsheetAsOf = require('./spreadsheetAsOf.json');
   const axios = require('axios');
   const dayjs = require('dayjs');
   dayjs.extend(require('dayjs/plugin/utc'));
@@ -43,13 +45,25 @@ module.exports = async () => {
   const vaccinationResponse = await axios.get('https://nswdac-covid-19-postcode-heatmap.azurewebsites.net/datafiles/lga_daily_vaccines.json');
   const vaccinationData = vaccinationResponse.data['data'];
 
+  const spreadsheetVaccinationData = vaccinationsByRawLgaName();
+
   Object.keys(vaccinationData).forEach(key => {
     const lgaDict = vaccinationData[key];
     const dateKeys = Object.keys(lgaDict).sort().reverse();
     const latestDateKey = dateKeys[0];
     const dateDict = lgaDict[latestDateKey];
-    const vaccinationPct = dateDict['percPopFullyVaccinated_commonwealth'];
     const lgaName = dateDict['lga_name'];
+    let vaccinationPct = dateDict['percPopFullyVaccinated_commonwealth'];
+
+    if (spreadsheetAsOf > latestDateKey) {
+      const spreadsheetVaccinationPct = spreadsheetVaccinationData[lgaName];
+
+      lgaDict[spreadsheetAsOf] = {
+        lga_name: lgaName,
+        percPopFullyVaccinated: spreadsheetVaccinationPct
+      }
+      vaccinationPct = spreadsheetVaccinationPct;
+    }
 
     groupedByLgaCode[key] = {
       lgaName: lgaDisplayName(lgaName),
