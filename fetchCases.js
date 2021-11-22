@@ -53,11 +53,7 @@ module.exports = async () => {
     const latestDateKey = dateKeys[0];
     const dateDict = lgaDict[latestDateKey];
     const lgaName = dateDict['lga_name'];
-    let vaccinationPct = dateDict['percPopFullyVaccinated_commonwealth'];
-
-    if (spreadsheetAsOf > latestDateKey) {
-      vaccinationPct = spreadsheetVaccinationData[lgaName];
-    }
+    const vaccinationPct = spreadsheetAsOf > latestDateKey ? spreadsheetVaccinationData[lgaName] : dateDict['percPopFullyVaccinated_commonwealth'];
 
     groupedByLgaCode[key] = {
       lgaName: lgaDisplayName(lgaName),
