@@ -55,7 +55,7 @@ module.exports = async () => {
       lgaName: lgaDisplayName(lgaName),
       lgaCode: key,
       weeklyCaseCount: groupedByLgaCode[key]?.length ?? 0,
-      percPopFullyVaccinated: vaccinationPct === "" ? "N/A" : vaccinationPct
+      percPopFullyVaccinated: vaccinationPct ? vaccinationPct : "N/A"
     };
   })
 
