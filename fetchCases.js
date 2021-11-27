@@ -34,7 +34,7 @@ module.exports = async () => {
     params: {
       sql: `SELECT notification_date, postcode, lga_code19, lga_name19
             from "${resourceId}"
-            WHERE notification_date >= '${oneWeekAgo}' AND lga_code19 <> 'X999'`
+            WHERE notification_date >= '${oneWeekAgo}' AND lga_code19 <> 'X999' AND lga_code19 <> 'HotelQ'`
     }
   });
 
