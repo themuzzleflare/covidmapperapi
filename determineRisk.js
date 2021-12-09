@@ -5,8 +5,8 @@ module.exports = (secondDose, weeklyCaseCount) => {
     return 0;
   }
 
-  if (secondDose === ">95%") {
-    secondDose = "96%";
+  if (secondDose === '>95%') {
+    secondDose = '96%';
   }
 
   secondDose = parseFloat(secondDose) * 0.01;

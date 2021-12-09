@@ -6,4 +6,4 @@ module.exports = (postcode) => {
       (postcode >= 2619 && postcode <= 2899) ||
       (postcode >= 2921 && postcode <= 2999)
   );
-}
+};

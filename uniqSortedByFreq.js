@@ -6,4 +6,4 @@ module.exports = (array) => {
     return freqs;
   }, {});
   return Object.keys(freqs).sort((a, b) => freqs[b] - freqs[a]);
-}
+};

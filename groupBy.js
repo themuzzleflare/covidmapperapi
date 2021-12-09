@@ -5,4 +5,4 @@ module.exports = (xs, key) => {
     (rv[x[key]] = rv[x[key]] || []).push(x);
     return rv;
   }, {});
-}
+};

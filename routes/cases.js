@@ -5,13 +5,11 @@ const express = require('express');
 const router = express.Router();
 
 router.get('/', (req, res) => {
-  fetchCases()
-  .then(response => {
+  fetchCases().then(response => {
     res.send(response);
-  })
-  .catch(error => {
+  }).catch(error => {
     res.send(error);
-  })
-})
+  });
+});
 
 module.exports = router;
