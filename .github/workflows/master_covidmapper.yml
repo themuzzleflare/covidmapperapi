@@ -52,5 +52,5 @@ jobs:
         with:
           app-name: 'covidmapper'
           slot-name: 'Production'
-          publish-profile: ${{ secrets.AZUREAPPSERVICE_PUBLISHPROFILE_68E870E390AB4E82BC4D205F0DF310CD }}
+          publish-profile: ${{ secrets.AZUREAPPSERVICE_PUBLISHPROFILE_9BE398156ABF48A49B992EF29731C3BE }}
           package: .
