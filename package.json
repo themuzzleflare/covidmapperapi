@@ -8,11 +8,14 @@
   "dependencies": {
     "axios": "^0.24.0",
     "cookie-parser": "~1.4.4",
-    "csv": "^5.5.0",
+    "csv-parse": "^5.0.4",
     "dayjs": "^1.10.7",
     "debug": "~2.6.9",
-    "express": "~4.16.1",
+    "express": "^4.17.2",
     "morgan": "~1.9.1",
     "xlsx": "^0.17.4"
+  },
+  "devDependencies": {
+    "@types/node": "^17.0.8"
   }
 }
