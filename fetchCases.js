@@ -6,6 +6,7 @@ module.exports = async () => {
     const lgaDisplayName = require('./lgaDisplayName');
     const vaccinationsByRawLgaName = require('./vaccinationsByRawLgaName');
     const spreadsheetAsOf = require('./spreadsheetAsOf.json');
+    const parse = require("csv-parse/lib/sync");
     const axios = require('axios');
     const dayjs = require('dayjs');
     dayjs.extend(require('dayjs/plugin/utc'));
@@ -28,18 +29,18 @@ module.exports = async () => {
     const oneWeekAgo = modificationDate.subtract(7, 'days').format('YYYY-MM-DD');
 
     const datasetResponse = await axios.get(
-        'https://data.nsw.gov.au/data/api/3/action/datastore_search_sql', {
-            params: {
-                sql: `SELECT notification_date, postcode, lga_code19, lga_name19
-                      from "${resourceId}"
-                      WHERE notification_date >= '${oneWeekAgo}'
-                        AND lga_code19 <> 'X999'
-                        AND lga_code19 <> 'HotelQ'`,
-            },
-        });
+        `https://data.nsw.gov.au/data/dataset/${metadataId}/resource/${resourceId}/download/confirmed_cases_table1_location.csv`);
 
-    const cases = datasetResponse.data['result']['records'].filter(
-        ({postcode}) => postcodeIsValid(postcode));
+    const datasetParsed = parse(datasetResponse.data, {
+        columns: true,
+    });
+
+    const cases = datasetParsed.filter(
+        ({
+             lga_code19,
+             notification_date,
+             postcode
+         }) => notification_date >= oneWeekAgo && postcodeIsValid(postcode) && lga_code19 !== 'X999' && lga_code19 !== 'HotelQ' && lga_code19 !== '');
 
     const groupedByLgaCode = groupBy(cases, 'lga_code19');
 
