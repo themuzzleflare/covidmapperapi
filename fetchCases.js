@@ -6,8 +6,8 @@ module.exports = async () => {
     const lgaDisplayName = require('./lgaDisplayName');
     const vaccinationsByRawLgaName = require('./vaccinationsByRawLgaName');
     const spreadsheetAsOf = require('./spreadsheetAsOf.json');
-    const csvparse = require('csv-parse/sync');
-    const axios = require('axios');
+    const {parse} = require('csv-parse/sync');
+    const axios = require('axios').default;
     const dayjs = require('dayjs');
     dayjs.extend(require('dayjs/plugin/utc'));
     dayjs.extend(require('dayjs/plugin/timezone'));
@@ -31,7 +31,7 @@ module.exports = async () => {
     const datasetResponse = await axios.get(
         `https://data.nsw.gov.au/data/dataset/${metadataId}/resource/${resourceId}/download/confirmed_cases_table1_location.csv`);
 
-    const datasetParsed = csvparse.parse(datasetResponse.data, {
+    const datasetParsed = parse(datasetResponse.data, {
         columns: true,
     });
 
