@@ -1,5 +1,5 @@
 // Copyright © 2021-2022 Paul Tavitian
 
-module.exports = (rawLgaName) => {
+export default (rawLgaName: string): string => {
     return rawLgaName.replace(/\(.+?\)/g, '').trim();
 };

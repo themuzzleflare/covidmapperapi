@@ -1,0 +1,86 @@
+// Copyright © 2022 Paul Tavitian
+
+import spreadsheetAsOf from "./spreadsheetAsOf.json";
+import postcodeIsValid from "./postcodeIsValid";
+import groupBy from "./groupBy";
+import lgaDisplayName from "./lgaDisplayName";
+import vaccinationsByRawLgaName from "./vaccinationsByRawLgaName";
+import {parse} from "csv-parse/sync";
+import axios from "axios";
+import dayjs, {Dayjs} from "dayjs";
+import utc from "dayjs/plugin/utc";
+import timezone from "dayjs/plugin/timezone";
+import LGAVaccinationResponse from "./LGAVaccinationResponse";
+import DatasetCase from "./DatasetCase";
+import LGAVaccinationCase from "./LGAVaccinationCase";
+import GroupedDatasetCases from "./GroupedDatasetCases";
+import SpreadsheetVaccinations from "./SpreadsheetVaccinations";
+import CasesResponse from "./CasesResponse";
+import LGADateVaccinationCase from "./LGADateVaccinationCase";
+import DatasetMetadataResponse from "./DatasetMetadataResponse";
+
+dayjs.extend(utc);
+dayjs.extend(timezone);
+
+export default async () => {
+    const metadataId: string = 'aefcde60-3b0c-4bc0-9af1-6fe652944ec2';
+    const resourceId: string = '21304414-1ff1-4243-a5d2-f52778048b29';
+
+    const metadataResponse = await axios.get<DatasetMetadataResponse>(
+        'https://data.nsw.gov.au/data/api/3/action/package_show', {
+            params: {
+                id: metadataId,
+            },
+        });
+
+    const modificationDateString: string = metadataResponse.data.result.metadata_modified;
+
+    const modificationDate: Dayjs = dayjs(modificationDateString).tz('Australia/Sydney').startOf('day');
+
+    const oneWeekAgo: string = modificationDate.subtract(7, 'days').format('YYYY-MM-DD');
+
+    const datasetResponse = await axios.get<string>(
+        `https://data.nsw.gov.au/data/dataset/${metadataId}/resource/${resourceId}/download/confirmed_cases_table1_location.csv`);
+
+    const datasetParsed: DatasetCase[] = parse(datasetResponse.data, {
+        columns: true,
+    });
+
+    const cases: DatasetCase[] = datasetParsed.filter(
+        ({
+             lga_code19,
+             notification_date,
+             postcode
+         }) => notification_date >= oneWeekAgo && lga_code19 && lga_code19 !== 'X999' && lga_code19 !== 'HotelQ' && postcodeIsValid(postcode));
+
+    const groupedByLgaCode: GroupedDatasetCases = groupBy(cases, 'lga_code19');
+
+    const vaccinationResponse = await axios.get<LGAVaccinationResponse>(
+        'https://nswdac-covid-19-postcode-heatmap.azurewebsites.net/datafiles/lga_daily_vaccines.json');
+    const vaccinationData: LGAVaccinationResponse = vaccinationResponse.data;
+
+    const spreadsheetVaccinationData: SpreadsheetVaccinations = vaccinationsByRawLgaName();
+
+    const casesDict: CasesResponse = {};
+
+    Object.keys(vaccinationData.data).forEach(key => {
+        const lgaDict: LGADateVaccinationCase = vaccinationData.data[key];
+        const dateKeys: string[] = Object.keys(lgaDict).sort().reverse();
+        const latestDateKey: string = dateKeys[0];
+        const dateDict: LGAVaccinationCase = lgaDict[latestDateKey];
+        const lgaName: string = dateDict.lga_name;
+        const lgaNameFormatted: string = lgaDisplayName(lgaName);
+        const vaccinationPct: string = spreadsheetAsOf > latestDateKey ?
+            spreadsheetVaccinationData[lgaName] :
+            dateDict.percPopFullyVaccinated_commonwealth;
+
+        casesDict[key] = {
+            lgaName: lgaNameFormatted,
+            lgaCode: key,
+            weeklyCaseCount: groupedByLgaCode[key]?.length ?? 0,
+            percPopFullyVaccinated: vaccinationPct ? vaccinationPct : 'N/A',
+        };
+    });
+
+    return casesDict;
+};
