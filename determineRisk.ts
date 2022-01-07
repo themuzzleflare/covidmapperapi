@@ -11,7 +11,6 @@ export default (secondDose: string, weeklyCaseCount: number): LGARisk => {
         secondDose = '96%';
     }
 
-
     const secondDoseNum: number = parseFloat(secondDose) * 0.01;
 
     if (weeklyCaseCount >= 1000) {
