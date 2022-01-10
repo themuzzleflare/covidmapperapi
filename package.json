@@ -1,13 +1,12 @@
 {
-  "name": "covidmapper",
-  "version": "0.1.0",
+  "name": "covidmapperapi",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
-    "start": "nodemon bin/www.ts"
+    "start": "ts-node bin/www.ts"
   },
   "dependencies": {
     "axios": "^0.24.0",
-    "cookie-parser": "~1.4.4",
     "csv-parse": "^5.0.4",
     "dayjs": "^1.10.7",
     "debug": "~2.6.9",

@@ -13,10 +13,8 @@ export default (): SpreadsheetVaccinations => {
         range: 'A9:F9999',
     }).forEach((row) => {
         const state = row['State of Residence'];
-
         if (state === 'New South Wales') {
-            const lgaName = row['LGA 2019 Name of Residence'];
-
+            const lgaName = row['LGA 2019 Name of Residence'].replace("*", "");
             vaccinationsByRawLgaName[lgaName] = row['% Received dose 2'];
         }
     });

@@ -6,7 +6,7 @@
 import app from '../app';
 import http from 'http';
 
-const debug = require('debug')('covidmapper:server');
+const debug = require('debug')('covidmapperapi:server');
 
 /**
  * Get port from environment and store in Express.
