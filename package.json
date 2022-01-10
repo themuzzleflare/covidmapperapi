@@ -2,8 +2,12 @@
   "name": "covidmapperapi",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
+  "description": "The REST API for CovidMapper",
+  "author": "Paul Tavitian",
   "scripts": {
-    "start": "ts-node bin/www.ts"
+    "start": "ts-node bin/www.ts",
+    "dev": "nodemon bin/www.ts"
   },
   "dependencies": {
     "axios": "^0.24.0",
