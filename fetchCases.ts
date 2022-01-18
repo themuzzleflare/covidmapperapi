@@ -1,4 +1,4 @@
-// Copyright © 2022 Paul Tavitian
+// Copyright © 2021-2022 Paul Tavitian
 
 import spreadsheetAsOf from "./spreadsheetAsOf.json";
 import postcodeIsValid from "./postcodeIsValid";
