@@ -22,9 +22,9 @@ export default async () => {
             const lgaCode = feature.properties.LGA_CODE19;
             const lgaName = feature.properties.LGA_NAME19;
             const lgaNameFormatted = lgaDisplayName(lgaName);
-            const secondDose = cases[lgaCode].percPopFullyVaccinated;
+            const vaccinationPct = cases[lgaCode].percPopFullyVaccinated;
             const weeklyCaseCount = cases[lgaCode].weeklyCaseCount;
-            const risk = determineRisk(secondDose, weeklyCaseCount);
+            const risk = determineRisk(vaccinationPct, weeklyCaseCount);
 
             return {
                 type: feature.type,
@@ -34,7 +34,7 @@ export default async () => {
                     lgaCode: lgaCode,
                     lgaName: lgaNameFormatted,
                     weeklyCaseCount: weeklyCaseCount,
-                    percPopFullyVaccinated: secondDose,
+                    percPopFullyVaccinated: vaccinationPct,
                     risk: risk
                 }
             };

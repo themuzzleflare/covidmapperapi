@@ -33,11 +33,11 @@ export default async () => {
             },
         });
 
-    const modificationDateString: string = metadataResponse.data.result.metadata_modified;
+    const modificationDateString: string = metadataResponse.data.result.metadata_modified + 'Z';
 
     const modificationDate: Dayjs = dayjs(modificationDateString).tz('Australia/Sydney').startOf('day');
 
-    const oneWeekAgo: string = modificationDate.subtract(7, 'days').format('YYYY-MM-DD');
+    const oneWeekAgo: string = modificationDate.subtract(1, 'w').format('YYYY-MM-DD');
 
     const datasetResponse = await axios.get<string>(
         `https://data.nsw.gov.au/data/dataset/${metadataId}/resource/${resourceId}/download/confirmed_cases_table1_location.csv`);
