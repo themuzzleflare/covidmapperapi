@@ -8,9 +8,7 @@ export default (secondDose: string, weeklyCaseCount: number): LGARisk => {
     }
 
     secondDose = secondDose
-        .replace('N/A', '0%')
         .replace('>95%', '96%')
-        .replace('%', '');
 
     const secondDoseNum: number = parseFloat(secondDose) * 0.01;
 
