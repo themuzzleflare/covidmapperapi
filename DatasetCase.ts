@@ -7,4 +7,6 @@ export default interface DatasetCase {
     lhd_2010_name: string;
     lga_code19: string;
     lga_name19: string;
+    confirmed_by_pcr: string;
+    confirmed_cases_count: string;
 }

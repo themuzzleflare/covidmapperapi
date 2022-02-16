@@ -25,7 +25,7 @@ dayjs.extend(timezone);
 
 export default async () => {
     const metadataId: string = 'aefcde60-3b0c-4bc0-9af1-6fe652944ec2';
-    const resourceId: string = '21304414-1ff1-4243-a5d2-f52778048b29';
+    const resourceId: string = '5d63b527-e2b8-4c42-ad6f-677f14433520';
 
     const metadataResponse = await axios.get<DatasetMetadataResponse>(
         'https://data.nsw.gov.au/data/api/3/action/package_show', {
@@ -54,7 +54,7 @@ export default async () => {
 
     if (datasetApiResponse.data.result.records_truncated) {
         const datasetResponse = await axios.get<string>(
-            `https://data.nsw.gov.au/data/dataset/${metadataId}/resource/${resourceId}/download/confirmed_cases_table1_location.csv`);
+            `https://data.nsw.gov.au/data/dataset/${metadataId}/resource/${resourceId}/download/confirmed_cases_table1_location_agg.csv`);
 
         const datasetParsed: DatasetCase[] = parse(datasetResponse.data, {
             columns: true,
