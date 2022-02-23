@@ -16,7 +16,8 @@
     "debug": "^4.3.3",
     "express": "^4.17.2",
     "morgan": "^1.10.0",
-    "xlsx": "^0.18.0"
+    "xlsx": "^0.18.0",
+    "@vercel/node": "^1.13.0"
   },
   "devDependencies": {
     "@types/debug": "^4.1.7",
