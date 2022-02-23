@@ -3,8 +3,8 @@
 import express from "express";
 import morgan from "morgan";
 
-import casesRouter from './routes/cases';
-import lgasRouter from './routes/lgas';
+import casesRouter from './api/cases';
+import lgasRouter from './api/lgas';
 
 const app: express.Application = express();
 
