@@ -1,16 +1,12 @@
 // Copyright © 2021-2022 Paul Tavitian
 
 import fetchCases from "../fetchCases";
-import express from 'express';
+import type {VercelRequest, VercelResponse} from "@vercel/node";
 
-const router = express.Router();
-
-router.get('/', (req, res) => {
-    fetchCases().then(response => {
-        res.send(response);
+export default (request: VercelRequest, response: VercelResponse) => {
+    fetchCases().then(cases => {
+        response.send(cases);
     }).catch(error => {
-        res.send(error);
+        response.send(error);
     });
-});
-
-export default router;
+};

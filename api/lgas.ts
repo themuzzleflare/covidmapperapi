@@ -1,16 +1,13 @@
 // Copyright © 2021-2022 Paul Tavitian
 
 import fetchLgas from "../fetchLgas";
-import express from 'express';
+import {VercelRequest, VercelResponse} from "@vercel/node";
 
-const router = express.Router();
-
-router.get('/', (req, res) => {
-    fetchLgas().then(response => {
-        res.send(response);
+export default (request: VercelRequest, response: VercelResponse) => {
+    fetchLgas().then(lgas => {
+        response.send(lgas);
     }).catch(error => {
-        res.send(error);
+        response.send(error);
     });
-});
+};
 
-export default router;
