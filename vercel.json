@@ -1,3 +1,11 @@
 {
-  "rewrites": [{ "source": "/api/(.*)", "destination": "/api" }]
+  "rewrites": [{ "source": "/api/(.*)", "destination": "/api" }],
+  "functions": {
+    "api/cases.ts": {
+      "includeFiles": "_files/**"
+    },
+    "api/lgas.ts": {
+      "includeFiles": "_files/**"
+    }
+  }
 }
