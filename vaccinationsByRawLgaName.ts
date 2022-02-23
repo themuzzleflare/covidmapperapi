@@ -1,14 +1,12 @@
 // Copyright © 2021-2022 Paul Tavitian
 
-import {read, utils, WorkBook} from "xlsx";
+import {readFile, utils, WorkBook} from "xlsx";
 import SpreadsheetVaccinations from "./SpreadsheetVaccinations";
 import SpreadsheetVaccinationCase from "./SpreadsheetVaccinationCase";
-const { readFileSync } = require('fs')
 const { join } = require('path')
 
 export default (): SpreadsheetVaccinations => {
-    const fileData = readFileSync(join(__dirname, '_files', 'source.xlsx'), 'utf8')
-    const file: WorkBook = read(fileData);
+    const file: WorkBook = readFile(join(__dirname, '_files', 'source.xlsx'));
 
     const vaccinationsByRawLgaName: SpreadsheetVaccinations = {};
 
