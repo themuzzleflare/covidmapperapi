@@ -5,7 +5,7 @@ import SpreadsheetVaccinations from "./SpreadsheetVaccinations";
 import SpreadsheetVaccinationCase from "./SpreadsheetVaccinationCase";
 
 export default (): SpreadsheetVaccinations => {
-    const file: WorkBook = readFile('source.xlsx');
+    const file: WorkBook = readFile('./source.xlsx');
 
     const vaccinationsByRawLgaName: SpreadsheetVaccinations = {};
 
