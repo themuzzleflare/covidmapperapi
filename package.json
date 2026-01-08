@@ -6,7 +6,7 @@
   "description": "The REST API for CovidMapper",
   "author": "Paul Tavitian",
   "dependencies": {
-    "axios": "^0.26.0",
+    "axios": "^0.30.2",
     "csv-parse": "^5.0.4",
     "dayjs": "^1.10.7",
     "xlsx": "^0.18.0"
